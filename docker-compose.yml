@@ -1,0 +1,33 @@
+version: '3.9'
+services:
+  es:
+    image: opensearchproject/opensearch:2.15.0
+    environment:
+      - discovery.type=single-node
+      - plugins.security.disabled=true
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+    ports: ["9200:9200","9600:9600"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9200"]
+      interval: 10s
+      retries: 10
+  weaviate:
+    image: semitechnologies/weaviate:1.25.7
+    environment:
+      QUERY_DEFAULTS_LIMIT: "25"
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"
+      PERSISTENCE_DATA_PATH: "/var/lib/weaviate"
+    ports: ["8081:8080"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/v1/.well-known/ready"]
+      interval: 10s
+      retries: 10
+  neo4j:
+    image: neo4j:5.25.0
+    environment:
+      - NEO4J_AUTH=neo4j/neo4jpassword
+    ports: ["7474:7474","7687:7687"]
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "neo4jpassword", "RETURN 1;"]
+      interval: 10s
+      retries: 10

@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sg-api
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: sg-api } }
+  template:
+    metadata: { labels: { app: sg-api } }
+    spec:
+      containers:
+      - name: api
+        image: ghcr.io/org/sentinelgraph:latest
+        ports: [{containerPort: 8080}]
+        env:
+        - name: ES_URL
+          value: "http://opensearch:9200"
+        - name: WEAVIATE_URL
+          value: "http://weaviate:8080"
+        - name: NEO4J_URI
+          value: "bolt://neo4j:7687"
+        - name: NEO4J_USER
+          value: "neo4j"
+        - name: NEO4J_PASSWORD
+          valueFrom:
+            secretKeyRef: { name: neo4j-secret, key: password }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: sg-api }
+spec:
+  selector: { app: sg-api }
+  ports: [{ port: 80, targetPort: 8080 }]

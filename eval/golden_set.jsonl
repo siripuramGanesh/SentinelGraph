@@ -1,0 +1,2 @@
+{"question":"What organization is PersonY associated with?","answer":"PersonY is associated with OrgX.","contexts":["...PersonY was associated with OrgX per DOJ press release..."],"citations":["https://example.org/doj"]}
+{"question":"Show connections between OrgX and PersonY.","answer":"OrgX and PersonY are connected via an ASSOCIATED_WITH relation.","contexts":["...OrgX and PersonY ASSOCIATED_WITH..."],"citations":["https://example.org/case"]}
